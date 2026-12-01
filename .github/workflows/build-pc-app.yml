@@ -8,6 +8,8 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node.js
@@ -17,10 +19,9 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build Windows EXE (Installer + Portable)
-        run: npm run build-win
+        run: npx electron-builder --win nsis portable --x64 --config.win.signAndEditExecutable=false
       - name: Upload Windows EXE Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Shersha-PDF-Studio-Windows-EXE
-          path: |
-            dist/*.exe
+          path: dist/*.exe
