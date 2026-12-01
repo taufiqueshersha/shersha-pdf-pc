@@ -1,0 +1,39 @@
+{
+  "name": "shersha-pdf-studio",
+  "version": "1.0.0",
+  "description": "Shersha PDF Studio - All-in-One Sejda-style Offline PC PDF Suite",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win nsis portable"
+  },
+  "author": "Md Taufique (Shersha)",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.shersha.pdfstudio",
+    "productName": "Shersha PDF Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
